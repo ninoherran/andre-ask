@@ -1,9 +1,10 @@
 import {globSync} from "glob";
 import {TypescriptFileParser} from "./parser/TypescriptFileParser.ts";
 import {ProjectMap} from "../types/SymbolInfo.ts";
-import * as fs from "node:fs";
 import * as path from "node:path";
 import {Project} from "ts-morph";
+import ora from "ora";
+import * as fs from "node:fs";
 
 export class ProjectIndexer {
     private filePaths: string[];
@@ -15,6 +16,8 @@ export class ProjectIndexer {
     }
 
     public index(): ProjectMap {
+        const loader = ora("Indexing project...").start();
+
         const projectMap: ProjectMap = {};
         const project = new Project({compilerOptions: {allowJs: true}});
         project.addSourceFilesAtPaths(this.filePaths);
@@ -29,18 +32,19 @@ export class ProjectIndexer {
             }
         }
 
-        this.saveMap(projectMap);
+        this.saveProjectMap(projectMap);
+        loader.succeed("Project indexed!");
         return projectMap;
     }
 
-    private saveMap(map: ProjectMap) {
+    private saveProjectMap(projectMap: ProjectMap) {
         const outputDir = path.join(this.projectPath, ".andre");
-        if (!fs.existsSync(outputDir)) {
+
+        if (!fs.existsSync(outputDir))
             fs.mkdirSync(outputDir, {recursive: true});
-        }
+
         fs.writeFileSync(
             path.join(outputDir, "projectMap.json"),
-            JSON.stringify(map, null, 2)
-        );
+            JSON.stringify(projectMap, null, 2));
     }
 }

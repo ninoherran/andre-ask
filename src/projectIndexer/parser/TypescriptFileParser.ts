@@ -13,8 +13,11 @@ export class TypescriptFileParser {
         const classes = this.extractClasses();
         const functions = this.extractFunctions();
         const interfaces = this.extractInterfaces();
+        const types = this.extractTypes();
+        const variables = this.extractVariables();
+        const enums = this.extractEnums();
 
-        return [classes, functions, interfaces].flat();
+        return [classes, functions, interfaces, types, variables, enums].flat();
     }
 
     private extractClasses(): SymbolInfo[] {
@@ -25,5 +28,14 @@ export class TypescriptFileParser {
     }
     private extractInterfaces(): SymbolInfo[] {
         return this.sourceFile.getInterfaces().map(SymbolMapper.mapInterface)
+    }
+    private extractTypes(): SymbolInfo[] {
+        return this.sourceFile.getTypeAliases().map(SymbolMapper.mapTypeAlias)
+    }
+    private extractVariables(): SymbolInfo[] {
+        return this.sourceFile.getVariableDeclarations().map(SymbolMapper.mapVariable)
+    }
+    private extractEnums(): SymbolInfo[] {
+        return this.sourceFile.getEnums().map(SymbolMapper.mapEnum)
     }
 }

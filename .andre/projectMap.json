@@ -1,22 +1,33 @@
 {
-  "src/index.ts": [],
+  "src/index.ts": [
+    {
+      "name": "program",
+      "kind": "variable",
+      "structure": "const program: import(\"/home/nino/Bureau/projets/andrejask/src/program/Program\").Program",
+      "isExported": false,
+      "description": ""
+    }
+  ],
   "src/program/AndreCommand.ts": [
     {
       "name": "AndreCommand",
       "kind": "class",
       "structure": "class AndreCommand",
+      "isExported": true,
       "description": "",
       "children": [
         {
           "name": "addTo",
           "kind": "method",
           "structure": "addTo(program: Command): void",
+          "isExported": false,
           "description": ""
         },
         {
           "name": "action",
           "kind": "method",
           "structure": "action(options: any): Promise<void>",
+          "isExported": false,
           "description": ""
         }
       ]
@@ -27,18 +38,21 @@
       "name": "Program",
       "kind": "class",
       "structure": "class Program",
+      "isExported": true,
       "description": "",
       "children": [
         {
           "name": "mapCommand",
           "kind": "method",
           "structure": "mapCommand(): import(\"/home/nino/Bureau/projets/andrejask/src/program/Program\").Program",
+          "isExported": false,
           "description": ""
         },
         {
           "name": "run",
           "kind": "method",
           "structure": "run(): import(\"/home/nino/Bureau/projets/andrejask/src/program/Program\").Program",
+          "isExported": false,
           "description": ""
         }
       ]
@@ -49,18 +63,21 @@
       "name": "ProjectIndexer",
       "kind": "class",
       "structure": "class ProjectIndexer",
+      "isExported": true,
       "description": "",
       "children": [
         {
           "name": "index",
           "kind": "method",
           "structure": "index(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").ProjectMap",
+          "isExported": false,
           "description": ""
         },
         {
-          "name": "saveMap",
+          "name": "saveProjectMap",
           "kind": "method",
-          "structure": "saveMap(map: ProjectMap): void",
+          "structure": "saveProjectMap(projectMap: ProjectMap): void",
+          "isExported": false,
           "description": ""
         }
       ]
@@ -71,30 +88,56 @@
       "name": "SymbolMapper",
       "kind": "class",
       "structure": "class SymbolMapper",
+      "isExported": true,
       "description": "",
       "children": [
         {
           "name": "mapClass",
           "kind": "method",
           "structure": "mapClass(cls: ClassDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "mapEnum",
+          "kind": "method",
+          "structure": "mapEnum(enumDecl: EnumDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "isExported": false,
           "description": ""
         },
         {
           "name": "mapMethod",
           "kind": "method",
           "structure": "mapMethod(method: MethodDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "isExported": false,
           "description": ""
         },
         {
           "name": "mapFunction",
           "kind": "method",
           "structure": "mapFunction(fn: FunctionDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "isExported": false,
           "description": ""
         },
         {
           "name": "mapInterface",
           "kind": "method",
           "structure": "mapInterface(iface: InterfaceDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "mapTypeAlias",
+          "kind": "method",
+          "structure": "mapTypeAlias(typeAlias: TypeAliasDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "mapVariable",
+          "kind": "method",
+          "structure": "mapVariable(variable: VariableDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "isExported": false,
           "description": ""
         }
       ]
@@ -105,13 +148,7 @@
       "name": "SymbolInfo",
       "kind": "class",
       "structure": "class SymbolInfo",
-      "description": "",
-      "children": []
-    },
-    {
-      "name": "FileMap",
-      "kind": "class",
-      "structure": "class FileMap",
+      "isExported": true,
       "description": "",
       "children": []
     },
@@ -119,6 +156,7 @@
       "name": "ProjectMap",
       "kind": "class",
       "structure": "class ProjectMap",
+      "isExported": true,
       "description": "",
       "children": []
     }
@@ -128,30 +166,56 @@
       "name": "TypescriptFileParser",
       "kind": "class",
       "structure": "class TypescriptFileParser",
+      "isExported": true,
       "description": "",
       "children": [
         {
           "name": "parse",
           "kind": "method",
           "structure": "parse(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo[]",
+          "isExported": false,
           "description": ""
         },
         {
           "name": "extractClasses",
           "kind": "method",
           "structure": "extractClasses(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo[]",
+          "isExported": false,
           "description": ""
         },
         {
           "name": "extractFunctions",
           "kind": "method",
           "structure": "extractFunctions(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo[]",
+          "isExported": false,
           "description": ""
         },
         {
           "name": "extractInterfaces",
           "kind": "method",
           "structure": "extractInterfaces(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo[]",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "extractTypes",
+          "kind": "method",
+          "structure": "extractTypes(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo[]",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "extractVariables",
+          "kind": "method",
+          "structure": "extractVariables(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo[]",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "extractEnums",
+          "kind": "method",
+          "structure": "extractEnums(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo[]",
+          "isExported": false,
           "description": ""
         }
       ]

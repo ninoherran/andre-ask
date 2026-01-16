@@ -12,9 +12,7 @@ export class AndreCommand {
     private static async action(options: any) {
         const projectPath = options.project ?? "./";
 
-        const spinner = ora('Scanner project...').start();
         const projectIndexer = new ProjectIndexer(projectPath);
         projectIndexer.index();
-        spinner.succeed('Project scanned');
     }
 }

@@ -1,13 +1,12 @@
 {
   "compilerOptions": {
-    "target": "es2016",
-    "module": "module ",
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Node",
     "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "allowImportingTsExtensions": true,
-    "moduleResolution": "node",
     "strict": true,
     "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
     "outDir": "dist"
   },
   "include": ["src"]
