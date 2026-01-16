@@ -1,6 +1,6 @@
 import {Command} from 'commander';
 import ora from "ora";
-import {TypeScriptIndexer} from "../projectIndexer/TypeScriptIndexer";
+import {ProjectIndexer} from "../projectIndexer/ProjectIndexer.ts";
 
 export class AndreCommand {
     static addTo(program: Command) {
@@ -9,11 +9,12 @@ export class AndreCommand {
             .action(this.action)
     }
 
-    private static async action(options: any){
+    private static async action(options: any) {
         const projectPath = options.project ?? "./";
-        const indexer = new TypeScriptIndexer(projectPath);
-
 
         const spinner = ora('Scanner project...').start();
+        const projectIndexer = new ProjectIndexer(projectPath);
+        projectIndexer.index();
+        spinner.succeed('Project scanned');
     }
 }

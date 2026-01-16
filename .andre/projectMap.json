@@ -1,0 +1,160 @@
+{
+  "src/index.ts": [],
+  "src/program/AndreCommand.ts": [
+    {
+      "name": "AndreCommand",
+      "kind": "class",
+      "structure": "class AndreCommand",
+      "description": "",
+      "children": [
+        {
+          "name": "addTo",
+          "kind": "method",
+          "structure": "addTo(program: Command): void",
+          "description": ""
+        },
+        {
+          "name": "action",
+          "kind": "method",
+          "structure": "action(options: any): Promise<void>",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "src/program/Program.ts": [
+    {
+      "name": "Program",
+      "kind": "class",
+      "structure": "class Program",
+      "description": "",
+      "children": [
+        {
+          "name": "mapCommand",
+          "kind": "method",
+          "structure": "mapCommand(): import(\"/home/nino/Bureau/projets/andrejask/src/program/Program\").Program",
+          "description": ""
+        },
+        {
+          "name": "run",
+          "kind": "method",
+          "structure": "run(): import(\"/home/nino/Bureau/projets/andrejask/src/program/Program\").Program",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "src/projectIndexer/ProjectIndexer.ts": [
+    {
+      "name": "ProjectIndexer",
+      "kind": "class",
+      "structure": "class ProjectIndexer",
+      "description": "",
+      "children": [
+        {
+          "name": "index",
+          "kind": "method",
+          "structure": "index(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").ProjectMap",
+          "description": ""
+        },
+        {
+          "name": "saveMap",
+          "kind": "method",
+          "structure": "saveMap(map: ProjectMap): void",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "src/projectIndexer/SymbolMapper.ts": [
+    {
+      "name": "SymbolMapper",
+      "kind": "class",
+      "structure": "class SymbolMapper",
+      "description": "",
+      "children": [
+        {
+          "name": "mapClass",
+          "kind": "method",
+          "structure": "mapClass(cls: ClassDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "description": ""
+        },
+        {
+          "name": "mapMethod",
+          "kind": "method",
+          "structure": "mapMethod(method: MethodDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "description": ""
+        },
+        {
+          "name": "mapFunction",
+          "kind": "method",
+          "structure": "mapFunction(fn: FunctionDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "description": ""
+        },
+        {
+          "name": "mapInterface",
+          "kind": "method",
+          "structure": "mapInterface(iface: InterfaceDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "src/types/SymbolInfo.ts": [
+    {
+      "name": "SymbolInfo",
+      "kind": "class",
+      "structure": "class SymbolInfo",
+      "description": "",
+      "children": []
+    },
+    {
+      "name": "FileMap",
+      "kind": "class",
+      "structure": "class FileMap",
+      "description": "",
+      "children": []
+    },
+    {
+      "name": "ProjectMap",
+      "kind": "class",
+      "structure": "class ProjectMap",
+      "description": "",
+      "children": []
+    }
+  ],
+  "src/projectIndexer/parser/TypescriptFileParser.ts": [
+    {
+      "name": "TypescriptFileParser",
+      "kind": "class",
+      "structure": "class TypescriptFileParser",
+      "description": "",
+      "children": [
+        {
+          "name": "parse",
+          "kind": "method",
+          "structure": "parse(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo[]",
+          "description": ""
+        },
+        {
+          "name": "extractClasses",
+          "kind": "method",
+          "structure": "extractClasses(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo[]",
+          "description": ""
+        },
+        {
+          "name": "extractFunctions",
+          "kind": "method",
+          "structure": "extractFunctions(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo[]",
+          "description": ""
+        },
+        {
+          "name": "extractInterfaces",
+          "kind": "method",
+          "structure": "extractInterfaces(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo[]",
+          "description": ""
+        }
+      ]
+    }
+  ]
+}
