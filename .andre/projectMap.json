@@ -1,4 +1,36 @@
 {
+  "src/ContextManager.ts": [
+    {
+      "name": "ContextManager",
+      "kind": "class",
+      "structure": "class ContextManager",
+      "isExported": true,
+      "description": "",
+      "children": [
+        {
+          "name": "loadProjectMap",
+          "kind": "method",
+          "structure": "loadProjectMap(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").ProjectMap",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "getCompactContext",
+          "kind": "method",
+          "structure": "getCompactContext(): string",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "formatSymbol",
+          "kind": "method",
+          "structure": "formatSymbol(symbol: SymbolInfo, level: number): string",
+          "isExported": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
   "src/index.ts": [
     {
       "name": "program",
@@ -6,6 +38,148 @@
       "structure": "const program: import(\"/home/nino/Bureau/projets/andrejask/src/program/Program\").Program",
       "isExported": false,
       "description": ""
+    }
+  ],
+  "src/agent/AndreAgent.ts": [
+    {
+      "name": "AndreAgent",
+      "kind": "class",
+      "structure": "class AndreAgent",
+      "isExported": true,
+      "description": "",
+      "children": [
+        {
+          "name": "initializeConversation",
+          "kind": "method",
+          "structure": "initializeConversation(): void",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "ask",
+          "kind": "method",
+          "structure": "ask(question: string): Promise<string>",
+          "isExported": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "src/agent/ConversationManager.ts": [
+    {
+      "name": "ConversationManager",
+      "kind": "class",
+      "structure": "class ConversationManager",
+      "isExported": true,
+      "description": "Responsabilité unique: gérer l'historique de la conversation.\nMaintient la liste des messages échangés avec le LLM.",
+      "children": [
+        {
+          "name": "initializeWithSystem",
+          "kind": "method",
+          "structure": "initializeWithSystem(systemContent: string): void",
+          "isExported": false,
+          "description": "Initialise la conversation avec un message système.\n@param systemContent Le contenu du message système (contexte, instructions)"
+        },
+        {
+          "name": "addUserMessage",
+          "kind": "method",
+          "structure": "addUserMessage(content: string): void",
+          "isExported": false,
+          "description": "Ajoute un message utilisateur à l'historique.\n@param content Le contenu du message utilisateur"
+        },
+        {
+          "name": "addAssistantMessage",
+          "kind": "method",
+          "structure": "addAssistantMessage(content: string): void",
+          "isExported": false,
+          "description": "Ajoute un message assistant à l'historique.\n@param content Le contenu de la réponse de l'assistant"
+        },
+        {
+          "name": "getMessages",
+          "kind": "method",
+          "structure": "getMessages(): import(\"/home/nino/Bureau/projets/andrejask/node_modules/.pnpm/ollama@0.6.3/node_modules/ollama/dist/shared/ollama.1bfa89da\").M[]",
+          "isExported": false,
+          "description": "Retourne une copie de l'historique complet des messages.\n@returns Copie de la liste des messages"
+        },
+        {
+          "name": "getMessageCount",
+          "kind": "method",
+          "structure": "getMessageCount(): number",
+          "isExported": false,
+          "description": "Retourne le nombre de messages dans l'historique."
+        },
+        {
+          "name": "clear",
+          "kind": "method",
+          "structure": "clear(): void",
+          "isExported": false,
+          "description": "Réinitialise l'historique (utile pour démarrer une nouvelle conversation)."
+        }
+      ]
+    }
+  ],
+  "src/agent/OllamaChatService.ts": [
+    {
+      "name": "OllamaChatService",
+      "kind": "class",
+      "structure": "class OllamaChatService",
+      "isExported": true,
+      "description": "",
+      "children": [
+        {
+          "name": "chat",
+          "kind": "method",
+          "structure": "chat(request: ChatRequest): Promise<import(\"/home/nino/Bureau/projets/andrejask/src/agent/OllamaChatService\").ChatResult>",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "sendChatRequest",
+          "kind": "method",
+          "structure": "sendChatRequest(model: string, messages: Message[], tools: any[]): Promise<import(\"/home/nino/Bureau/projets/andrejask/node_modules/.pnpm/ollama@0.6.3/node_modules/ollama/dist/shared/ollama.1bfa89da\").k>",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "isConversationComplete",
+          "kind": "method",
+          "structure": "isConversationComplete(toolCalls: any[]): boolean",
+          "isExported": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ChatRequest",
+      "kind": "interface",
+      "structure": "interface ChatRequest",
+      "isExported": true,
+      "description": ""
+    },
+    {
+      "name": "ChatResult",
+      "kind": "interface",
+      "structure": "interface ChatResult",
+      "isExported": true,
+      "description": ""
+    }
+  ],
+  "src/agent/PromptCollection.ts": [
+    {
+      "name": "PromptCollection",
+      "kind": "class",
+      "structure": "class PromptCollection",
+      "isExported": true,
+      "description": "",
+      "children": [
+        {
+          "name": "system",
+          "kind": "method",
+          "structure": "system(projectMap: string): import(\"/home/nino/Bureau/projets/andrejask/src/types/Prompt\").Prompt",
+          "isExported": false,
+          "description": ""
+        }
+      ]
     }
   ],
   "src/program/AndreCommand.ts": [
@@ -99,16 +273,16 @@
           "description": ""
         },
         {
-          "name": "mapEnum",
+          "name": "mapMethod",
           "kind": "method",
-          "structure": "mapEnum(enumDecl: EnumDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "structure": "mapMethod(method: MethodDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
           "isExported": false,
           "description": ""
         },
         {
-          "name": "mapMethod",
+          "name": "mapEnum",
           "kind": "method",
-          "structure": "mapMethod(method: MethodDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
+          "structure": "mapEnum(enumDecl: EnumDeclaration): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo",
           "isExported": false,
           "description": ""
         },
@@ -143,6 +317,15 @@
       ]
     }
   ],
+  "src/types/Prompt.ts": [
+    {
+      "name": "Prompt",
+      "kind": "interface",
+      "structure": "interface Prompt",
+      "isExported": true,
+      "description": ""
+    }
+  ],
   "src/types/SymbolInfo.ts": [
     {
       "name": "SymbolInfo",
@@ -159,6 +342,47 @@
       "isExported": true,
       "description": "",
       "children": []
+    }
+  ],
+  "src/types/Tool.ts": [
+    {
+      "name": "Tool",
+      "kind": "interface",
+      "structure": "interface Tool",
+      "isExported": true,
+      "description": "Interface de base pour tous les outils de l'agent.\nUtilise Zod pour définir les paramètres, ce qui permet à la fois :\n1. Une validation forte au runtime\n2. L'inférence de types TypeScript automatique\n3. La génération de JSON Schema pour le LLM"
+    },
+    {
+      "name": "ToolDefinition",
+      "kind": "interface",
+      "structure": "interface ToolDefinition",
+      "isExported": true,
+      "description": ""
+    }
+  ],
+  "src/agent/tools/ReadFileTool.ts": [
+    {
+      "name": "ReadFileTool",
+      "kind": "class",
+      "structure": "class ReadFileTool",
+      "isExported": true,
+      "description": "",
+      "children": [
+        {
+          "name": "execute",
+          "kind": "method",
+          "structure": "execute(args: z.infer<typeof this.parameters>): Promise<string>",
+          "isExported": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "parameters",
+      "kind": "variable",
+      "structure": "const parameters: import(\"/home/nino/Bureau/projets/andrejask/node_modules/.pnpm/zod@4.3.5/node_modules/zod/v4/classic/schemas\").ZodObject<{ path: import(\"/home/nino/Bureau/projets/andrejask/node_modules/.pnpm/zod@4.3.5/node_modules/zod/v4/classic/schemas\").ZodString; }, import(\"/home/nino/Bureau/projets/andrejask/node_modules/.pnpm/zod@4.3.5/node_modules/zod/v4/core/schemas\").$strip>",
+      "isExported": false,
+      "description": ""
     }
   ],
   "src/projectIndexer/parser/TypescriptFileParser.ts": [
@@ -215,6 +439,155 @@
           "name": "extractEnums",
           "kind": "method",
           "structure": "extractEnums(): import(\"/home/nino/Bureau/projets/andrejask/src/types/SymbolInfo\").SymbolInfo[]",
+          "isExported": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "src/agent/tools/tools/AndreToolRegistry.ts": [
+    {
+      "name": "AndreToolRegistry",
+      "kind": "class",
+      "structure": "class AndreToolRegistry",
+      "isExported": true,
+      "description": "",
+      "children": [
+        {
+          "name": "register",
+          "kind": "method",
+          "structure": "register(tool: Tool<any>): void",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "getToolDefinitions",
+          "kind": "method",
+          "structure": "getToolDefinitions(): import(\"/home/nino/Bureau/projets/andrejask/src/types/Tool\").ToolDefinition[]",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "callTool",
+          "kind": "method",
+          "structure": "callTool(name: string, args: any): Promise<string>",
+          "isExported": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "src/agent/tools/tools/ToolCallExtractor.ts": [
+    {
+      "name": "ToolCallExtractor",
+      "kind": "class",
+      "structure": "class ToolCallExtractor",
+      "isExported": true,
+      "description": "",
+      "children": [
+        {
+          "name": "extract",
+          "kind": "method",
+          "structure": "extract(message: Message): import(\"/home/nino/Bureau/projets/andrejask/src/agent/tools/tools/ToolCallExtractor\").ToolCall[]",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "hasNativeToolCalls",
+          "kind": "method",
+          "structure": "hasNativeToolCalls(message: Message): boolean",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "extractFromNativeFormat",
+          "kind": "method",
+          "structure": "extractFromNativeFormat(message: Message): import(\"/home/nino/Bureau/projets/andrejask/src/agent/tools/tools/ToolCallExtractor\").ToolCall[]",
+          "isExported": false,
+          "description": "Extrait les tool_calls depuis le format natif Ollama."
+        },
+        {
+          "name": "extractFromMessageContent",
+          "kind": "method",
+          "structure": "extractFromMessageContent(content: string): import(\"/home/nino/Bureau/projets/andrejask/src/agent/tools/tools/ToolCallExtractor\").ToolCall[]",
+          "isExported": false,
+          "description": "Extrait les tool_calls depuis le contenu textuel du message (fallback).\nRecherche un objet JSON avec une propriété \"name\"."
+        },
+        {
+          "name": "isValidToolCall",
+          "kind": "method",
+          "structure": "isValidToolCall(obj: any): boolean",
+          "isExported": false,
+          "description": "Vérifie si l'objet parsé est un appel de tool valide."
+        }
+      ]
+    },
+    {
+      "name": "ToolCall",
+      "kind": "interface",
+      "structure": "interface ToolCall",
+      "isExported": true,
+      "description": ""
+    }
+  ],
+  "src/agent/tools/tools/ToolExecutor.ts": [
+    {
+      "name": "ToolExecutor",
+      "kind": "class",
+      "structure": "class ToolExecutor",
+      "isExported": true,
+      "description": "",
+      "children": [
+        {
+          "name": "executeOne",
+          "kind": "method",
+          "structure": "executeOne(toolCall: ToolCall): Promise<import(\"/home/nino/Bureau/projets/andrejask/src/agent/tools/tools/ToolExecutor\").ToolResult>",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "executeMany",
+          "kind": "method",
+          "structure": "executeMany(toolCalls: ToolCall[]): Promise<import(\"/home/nino/Bureau/projets/andrejask/src/agent/tools/tools/ToolExecutor\").ToolResult[]>",
+          "isExported": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ToolResult",
+      "kind": "interface",
+      "structure": "interface ToolResult",
+      "isExported": true,
+      "description": ""
+    }
+  ],
+  "src/agent/tools/tools/toolRegistry.ts": [
+    {
+      "name": "ToolRegistry",
+      "kind": "class",
+      "structure": "class ToolRegistry",
+      "isExported": true,
+      "description": "",
+      "children": [
+        {
+          "name": "callTool",
+          "kind": "method",
+          "structure": "callTool(name: string, args: any): Promise<string>",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "register",
+          "kind": "method",
+          "structure": "register(tool: Tool<any>): void",
+          "isExported": false,
+          "description": ""
+        },
+        {
+          "name": "getToolDefinitions",
+          "kind": "method",
+          "structure": "getToolDefinitions(): import(\"/home/nino/Bureau/projets/andrejask/src/types/Tool\").ToolDefinition[]",
           "isExported": false,
           "description": ""
         }

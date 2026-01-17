@@ -1,18 +1,26 @@
 import {Command} from 'commander';
-import ora from "ora";
 import {ProjectIndexer} from "../projectIndexer/ProjectIndexer.ts";
+import {AndreAgent} from "../agent/AndreAgent.ts";
 
 export class AndreCommand {
     static addTo(program: Command) {
         program.command("andre")
             .option('-p, --project <string>', 'Project path')
+            .option('-m, --message <string>', 'Message')
             .action(this.action)
     }
 
     private static async action(options: any) {
-        const projectPath = options.project ?? "./";
+        const projectPath: string = options.project ?? "./";
+        const message = options.message;
+        if (!message)
+            throw new Error("Message is required.");
 
-        const projectIndexer = new ProjectIndexer(projectPath);
-        projectIndexer.index();
+        const projectMap = new ProjectIndexer(projectPath).index();
+
+        const andreAgent = new AndreAgent(projectMap);
+        const result = await andreAgent.ask(message);
+
+        console.log(result);
     }
 }

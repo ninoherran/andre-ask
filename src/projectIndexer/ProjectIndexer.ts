@@ -18,7 +18,7 @@ export class ProjectIndexer {
     public index(): ProjectMap {
         const loader = ora("Indexing project...").start();
 
-        const projectMap: ProjectMap = {};
+        const projectMap: ProjectMap = new ProjectMap();
         const project = new Project({compilerOptions: {allowJs: true}});
         project.addSourceFilesAtPaths(this.filePaths);
 
@@ -26,25 +26,13 @@ export class ProjectIndexer {
             try {
                 const symbols = new TypescriptFileParser(sourceFile).parse();
                 const relativePath = path.relative(this.projectPath, sourceFile.getFilePath());
-                projectMap[relativePath] = symbols;
+                projectMap.addFile(relativePath, symbols);
             } catch (e) {
                 console.error(`Failed to parse ${sourceFile.getFilePath()}:`, e);
             }
         }
 
-        this.saveProjectMap(projectMap);
         loader.succeed("Project indexed!");
         return projectMap;
-    }
-
-    private saveProjectMap(projectMap: ProjectMap) {
-        const outputDir = path.join(this.projectPath, ".andre");
-
-        if (!fs.existsSync(outputDir))
-            fs.mkdirSync(outputDir, {recursive: true});
-
-        fs.writeFileSync(
-            path.join(outputDir, "projectMap.json"),
-            JSON.stringify(projectMap, null, 2));
     }
 }
