@@ -1,17 +1,17 @@
-import {AIMessage, BaseMessage, HumanMessage} from "@langchain/core/messages";
+import type {Message} from "../types/Message.ts";
 
 export class ConversationManager {
-    private messages: BaseMessage[] = [];
+    private messages: Message[] = [];
 
     public addUserMessage(content: string): void {
-        this.messages.push(new HumanMessage(content));
+        this.messages.push({role: "user", content: content});
     }
 
     public addAssistantMessage(content: string): void {
-        this.messages.push(new AIMessage(content));
+        this.messages.push({role: "assistant", content: content});
     }
 
-    public getMessages(): BaseMessage[] {
+    public getMessages(): Message[] {
         return [...this.messages];
     }
 }

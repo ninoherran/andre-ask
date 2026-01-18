@@ -16,7 +16,7 @@ export class ProjectIndexer {
     }
 
     public index(): ProjectMap {
-        const loader = ora("Indexing project...").start();
+        const loader = ora("Indexing project... \n").start();
 
         const projectMap: ProjectMap = new ProjectMap();
         const project = new Project({compilerOptions: {allowJs: true}});
